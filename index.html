@@ -174,13 +174,13 @@ pre {
 <div class="container">
     <!-- COLUMN 1 -->
     <div class="column">
-        <button class="big-btn" id="btn-1" onclick="copyCode(1)">
+        <button type="button" class="big-btn" id="btn-1" onclick="copyCode(1)">
             <span class="num-badge">1</span>
             <span class="action-label" id="label-1">CLICK TO COPY</span>
             <span class="meta-desc">Prog 3: Static & Rate Limit</span>
         </button>
         <div class="cmd-strip" title="Run command">npm init -y &amp;&amp; npm install express express-rate-limit &amp;&amp; node app.js</div>
-        <div class="code-area" title="Click button or press 1 to copy" onclick="copyCode(1)">
+        <div class="code-area" title="Click button or press 1 to copy" onclick="copyCodeIfNoSelection(1)">
             <pre><code id="code-1"></code></pre>
         </div>
         <div class="output-box">
@@ -190,13 +190,13 @@ pre {
     </div>
     <!-- COLUMN 2 -->
     <div class="column">
-        <button class="big-btn" id="btn-2" onclick="copyCode(2)">
+        <button type="button" class="big-btn" id="btn-2" onclick="copyCode(2)">
             <span class="num-badge">2</span>
             <span class="action-label" id="label-2">CLICK TO COPY</span>
             <span class="meta-desc">Prog 4: Hierarchical Routing</span>
         </button>
         <div class="cmd-strip" title="Run command">npm init -y &amp;&amp; npm install express &amp;&amp; node app.js</div>
-        <div class="code-area" title="Click button or press 2 to copy" onclick="copyCode(2)">
+        <div class="code-area" title="Click button or press 2 to copy" onclick="copyCodeIfNoSelection(2)">
             <pre><code id="code-2"></code></pre>
         </div>
         <div class="output-box">
@@ -206,13 +206,13 @@ pre {
     </div>
     <!-- COLUMN 3 -->
     <div class="column">
-        <button class="big-btn" id="btn-3" onclick="copyCode(3)">
+        <button type="button" class="big-btn" id="btn-3" onclick="copyCode(3)">
             <span class="num-badge">3</span>
             <span class="action-label" id="label-3">CLICK TO COPY</span>
             <span class="meta-desc">Prog 5: Request Validation</span>
         </button>
         <div class="cmd-strip" title="Run command">npm init -y &amp;&amp; npm install express express-validator &amp;&amp; node app.js</div>
-        <div class="code-area" title="Click button or press 3 to copy" onclick="copyCode(3)">
+        <div class="code-area" title="Click button or press 3 to copy" onclick="copyCodeIfNoSelection(3)">
             <pre><code id="code-3"></code></pre>
         </div>
         <div class="output-box">
@@ -222,13 +222,13 @@ pre {
     </div>
     <!-- COLUMN 4 -->
     <div class="column">
-        <button class="big-btn" id="btn-4" onclick="copyCode(4)">
+        <button type="button" class="big-btn" id="btn-4" onclick="copyCode(4)">
             <span class="num-badge">4</span>
             <span class="action-label" id="label-4">CLICK TO COPY</span>
             <span class="meta-desc">Prog 6: Mongoose POST & GET</span>
         </button>
         <div class="cmd-strip" title="Run command">npm init -y &amp;&amp; npm install express mongoose &amp;&amp; node app.js</div>
-        <div class="code-area" title="Click button or press 4 to copy" onclick="copyCode(4)">
+        <div class="code-area" title="Click button or press 4 to copy" onclick="copyCodeIfNoSelection(4)">
             <pre><code id="code-4"></code></pre>
         </div>
         <div class="output-box">
@@ -238,13 +238,13 @@ pre {
     </div>
     <!-- COLUMN 5 -->
     <div class="column">
-        <button class="big-btn" id="btn-5" onclick="copyCode(5)">
+        <button type="button" class="big-btn" id="btn-5" onclick="copyCode(5)">
             <span class="num-badge">5</span>
             <span class="action-label" id="label-5">CLICK TO COPY</span>
             <span class="meta-desc">Prog 7: Mongoose PUT & DEL</span>
         </button>
         <div class="cmd-strip" title="Run command">npm init -y &amp;&amp; npm install express mongoose &amp;&amp; node app.js</div>
-        <div class="code-area" title="Click button or press 5 to copy" onclick="copyCode(5)">
+        <div class="code-area" title="Click button or press 5 to copy" onclick="copyCodeIfNoSelection(5)">
             <pre><code id="code-5"></code></pre>
         </div>
         <div class="output-box">
@@ -258,7 +258,7 @@ pre {
 
 <script>
 const codes = {
-    1: "// --- public/index.html ---\n<!DOCTYPE html>\n<html>\n<head>\n<title>Express Static Resource Demo</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<h1>Welcome to Express.js</h1>\n<p>This page demonstrates static resources.</p>\n<img src=\"image.jpg\" width=\"300\">\n</body>\n</html>\n\n// --- public/style.css ---\nbody{\nfont-family: Arial;\ntext-align: center;\n}\nh1{\ncolor: blue;\n}\np{\ncolor: green;\n}\n\n// --- app.js ---\nconst express = require('express');\nconst rateLimit = require('express-rate-limit');\nconst app = express();\napp.use(express.static('public'));\nconst limiter = rateLimit({\nwindowMs: 1 * 60 * 1000,\nmax: 5,\nmessage: 'Too many requests, please try again later.'\n});\napp.use(limiter);\napp.get('/hello', (req, res) => {\nres.send('Hello Express.js');\n});\napp.use((req, res) => {\nres.status(404).send('Page Not Found');\n});\napp.listen(3000, () => {\nconsole.log('Server running at http://localhost:3000');\n});",
+    1: "// --- public/index.html ---\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Express Static Resource Demo</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<h1>Welcome to Express.js</h1>\n<p>This page demonstrates static resources.</p>\n<img src=\"image.jpg\" width=\"300\" alt=\"Express static resource demo\">\n</body>\n</html>\n\n// --- public/style.css ---\nbody{\nfont-family: Arial;\ntext-align: center;\n}\nh1{\ncolor: blue;\n}\np{\ncolor: green;\n}\n\n// --- app.js ---\nconst express = require('express');\nconst rateLimit = require('express-rate-limit');\nconst app = express();\napp.use(express.static('public'));\nconst limiter = rateLimit({\nwindowMs: 1 * 60 * 1000,\nmax: 5,\nmessage: 'Too many requests, please try again later.'\n});\napp.use(limiter);\napp.get('/hello', (req, res) => {\nres.send('Hello Express.js');\n});\napp.use((req, res) => {\nres.status(404).send('Page Not Found');\n});\napp.listen(3000, () => {\nconsole.log('Server running at http://localhost:3000');\n});",
     2: "// --- routes/college.js ---\nconst express = require('express');\nconst router = express.Router();\nconst studentsRouter = require('./students');\nconst marksRouter = require('./marks');\nrouter.use((req, res, next) => {\nconsole.log('College middleware:', req.method, req.originalUrl);\nnext();\n});\nrouter.use('/students', studentsRouter);\nrouter.use('/marks', marksRouter);\nmodule.exports = router;\n\n// --- routes/students.js ---\nconst express = require('express');\nconst router = express.Router();\nconst profileRouter = require('./profile');\nrouter.use('/profile', profileRouter);\nmodule.exports = router;\n\n// --- routes/profile.js ---\nconst express = require('express');\nconst router = express.Router();\nrouter.use((req, res, next) => {\nconsole.log('Profile middleware');\nnext();\n});\nrouter.get('/view', (req, res) => {\nres.send('Student Profile View');\n});\nrouter.get('/:id', (req, res) => {\nres.send(`Student Profile ID: ${req.params.id}`);\n});\nmodule.exports = router;\n\n// --- routes/marks.js ---\nconst express = require('express');\nconst router = express.Router();\nrouter.get('/view', (req, res) => {\nres.send('Marks View');\n});\nrouter.get('/:id', (req, res) => {\nres.send(`Marks for Student ID: ${req.params.id}`);\n});\nmodule.exports = router;\n\n// --- app.js ---\nconst express = require('express');\nconst app = express();\nconst collegeRouter = require('./routes/college');\napp.use('/college', collegeRouter);\napp.listen(3000, () => {\nconsole.log('Server running on port 3000');\n});",
     3: "// --- middleware/validator.js ---\nconst { body } = require('express-validator');\nexports.userValidation = [\nbody('name').notEmpty().withMessage('Name is required'),\nbody('email').isEmail().withMessage('Invalid email format'),\nbody('age').isInt({ min: 18 }).withMessage('Age must be at least 18')\n];\n\n// --- routes/userRoutes.js ---\nconst express = require('express');\nconst router = express.Router();\nconst { validationResult } = require('express-validator');\nconst { userValidation } = require('../middleware/validator');\nrouter.post('/register', userValidation, (req, res) => {\nconst errors = validationResult(req);\nif (!errors.isEmpty()) {\nreturn res.status(400).json({ errors: errors.array() });\n}\nres.send('Validation Successful');\n});\nmodule.exports = router;\n\n// --- app.js ---\nconst express = require('express');\nconst app = express();\nconst userRoutes = require('./routes/userRoutes');\napp.use(express.json());\napp.use('/user', userRoutes);\napp.listen(3000, () => {\nconsole.log('Server running at http://localhost:3000');\n});",
     4: "// --- app.js ---\nconst express = require('express');\nconst mongoose = require('mongoose');\nconst app = express();\napp.use(express.json());\napp.set('port', 3000);\nmongoose.connect('mongodb://127.0.0.1:27017/CollegeDB')\n.then(() => console.log('MongoDB connected'))\n.catch(err => console.log(err));\nconst studentSchema = new mongoose.Schema({\nname: String,\nusn: String,\nbranch: String,\nsemester: Number\n});\nconst Student = mongoose.model('Student', studentSchema);\napp.post('/students', async (req, res) => {\ntry {\nconst student = new Student(req.body);\nawait student.save();\nres.status(201).json({\nmessage: 'Student created successfully',\nstudent: student\n});\n} catch (err) {\nres.status(500).json({\nmessage: 'Error creating student',\nerror: err.message\n});\n}\n});\napp.get('/students', async (req, res) => {\ntry {\nconst students = await Student.find();\nres.status(200).json({\nmessage: 'Students retrieved successfully',\nstudents: students\n});\n} catch (err) {\nres.status(500).json({\nmessage: 'Error retrieving students',\nerror: err.message\n});\n}\n});\napp.listen(3000, () => {\nconsole.log('Server running on port 3000');\n});\nmodule.exports = app;",
@@ -317,9 +317,18 @@ function fallbackCopy(text) {
     document.body.removeChild(ta);
 }
 
+function copyCodeIfNoSelection(num) {
+    const selection = window.getSelection ? window.getSelection().toString() : '';
+    if (selection) return;
+    copyCode(num);
+}
+
 window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
     if (['1', '2', '3', '4', '5'].includes(e.key)) {
-        copyCode(parseInt(e.key));
+        copyCode(parseInt(e.key, 10));
     }
 });
 </script>
