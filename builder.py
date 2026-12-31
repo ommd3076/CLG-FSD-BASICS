@@ -1,20 +1,19 @@
 import os
 import json
-import subprocess
-import pypdf
 
 # 1. Clean code for each program strictly according to manual in docs
 CODE_PROG3_FILES = {
     'public/index.html': """<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <title>Express Static Resource Demo</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <h1>Welcome to Express.js</h1>
 <p>This page demonstrates static resources.</p>
-<img src="image.jpg" width="300">
+<img src="image.jpg" width="300" alt="Express static resource demo">
 </body>
 </html>""",
     'public/style.css': """body{
@@ -540,13 +539,13 @@ pre {{
 for i in range(1, 6):
     html_dashboard += f"""    <!-- COLUMN {i} -->
     <div class="column">
-        <button class="big-btn" id="btn-{i}" onclick="copyCode({i})">
+        <button type="button" class="big-btn" id="btn-{i}" onclick="copyCode({i})">
             <span class="num-badge">{i}</span>
             <span class="action-label" id="label-{i}">CLICK TO COPY</span>
             <span class="meta-desc">{META[i]['short_title']}</span>
         </button>
         <div class="cmd-strip" title="Run command">{META[i]['cmds'].replace(chr(10), ' &amp;&amp; ')}</div>
-        <div class="code-area" title="Click button or press {i} to copy" onclick="copyCode({i})">
+        <div class="code-area" title="Click button or press {i} to copy" onclick="copyCodeIfNoSelection({i})">
             <pre><code id="code-{i}"></code></pre>
         </div>
         <div class="output-box">
@@ -621,9 +620,18 @@ function fallbackCopy(text) {{
     document.body.removeChild(ta);
 }}
 
+function copyCodeIfNoSelection(num) {{
+    const selection = window.getSelection ? window.getSelection().toString() : '';
+    if (selection) return;
+    copyCode(num);
+}}
+
 window.addEventListener('keydown', (e) => {{
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
     if (['1', '2', '3', '4', '5'].includes(e.key)) {{
-        copyCode(parseInt(e.key));
+        copyCode(parseInt(e.key, 10));
     }}
 }});
 </script>
